@@ -1,0 +1,18 @@
+# Outdated
+
+-   [Empirical Evaluation of "Improving Context-Sensitive Dependency Pairs"](http://aprove.informatik.rwth-aachen.de/eval/CS-DPs/)
+-   [Experiments on Proving and Disproving Termination of Higher-Order Functions](http://aprove.informatik.rwth-aachen.de/eval/HO/)
+-   [Empirical Evaluation of Automated Termination Analysis for Haskell](http://aprove.informatik.rwth-aachen.de/eval/Haskell/)
+-   [Empirical Evaluation of Automated Termination Analysis for Haskell (Journal)](http://aprove.informatik.rwth-aachen.de/eval/HaskellJournal/)
+-   [Empirical Evaluation of "Proving Termination by Bounded Increase"](http://aprove.informatik.rwth-aachen.de/eval/Increasing/)
+-   [Empirical Evaluation of "Termination Analysis by Dependency Pairs and Inductive Theorem Proving"](http://aprove.informatik.rwth-aachen.de/eval/Induction/)
+-   [Empirical Evaluation of "Proving Termination of Integer Term Rewriting"](http://aprove.informatik.rwth-aachen.de/eval/Integer/)
+-   [Empirical Evaluation of Mechanizing and Improving Dependency Pairs](http://aprove.informatik.rwth-aachen.de/eval/JAR06/)
+-   [Empirical Evaluation of Automated Termination Analysis for Logic Programs by Term Rewriting](http://aprove.informatik.rwth-aachen.de/eval/LP/)
+-   [Empirical Evaluation of "Search Techniques for Rational Polynomial Orders"](http://aprove.informatik.rwth-aachen.de/eval/RATPOLO/)
+-   [Empirical Evaluation of SAT Solving for Argument Filterings](http://aprove.informatik.rwth-aachen.de/eval/SATLPO/)
+-   [Empirical Evaluation of "SAT Solving for Termination Analysis with Polynomial Interpretations"](http://aprove.informatik.rwth-aachen.de/eval/SATPOLO/)
+-   [Empirical Evaluation of "Proving Termination using Recursive Path Orders and SAT Solving"](http://aprove.informatik.rwth-aachen.de/eval/SATRPO/)
+-   [Empirical Evaluation of "Automated Termination Proofs for Logic Programs by Term Rewriting"](http://aprove.informatik.rwth-aachen.de/eval/TOCL/)
+-   [Empirical Evaluation of "Deciding Innermost Loops"](http://aprove.informatik.rwth-aachen.de/eval/decidingLoops/)
+-   [Empirical Evaluation of "Maximal Termination"](http://aprove.informatik.rwth-aachen.de/eval/maxpolo/)

@@ -8,13 +8,13 @@ This guide describes how to set up the AProVE development environment. Please fo
 2. **Clone or fork the Repository**
 
     Contributors should work on a fork of the repository and stage a pull request after implementing new features.
-    Clone the fork into a folder `aprove`.
+    Clone the fork into a folder `aprove-open-source`.
 
     ```
     mkdir aprove_project/
     cd aprove_project/
-    git clone git@github.com:<fork-name>/aprove.git
-    cd aprove/
+    git clone git@github.com:<fork-name>/aprove-open-source.git
+    cd aprove-open-source/
     ```
 
 3. **Import the Eclipse Project and set the correct Java Version**
@@ -31,7 +31,7 @@ This guide describes how to set up the AProVE development environment. Please fo
 
     1. Navigate to: `File → Import → General → Preferences`
 
-    2. Select the file: `aprove_project/aprove/preferences.epf`
+    2. Select the file: `aprove_project/aprove-open-source/eclipsePreferences/preferences.epf`
 
     This file contains settings for the Java Code Formatter as well as custom compiler errors and warnings.
 
@@ -40,7 +40,7 @@ This guide describes how to set up the AProVE development environment. Please fo
     Make sure you have the right ant version installed for your JDK.
 
     ```
-    cd aprove_project/aprove/
+    cd aprove_project/aprove-open-source/
     ant -f build-aprove.xml initialSetup
     ```
 
@@ -124,7 +124,7 @@ Fixing the Eclipse Build
 1. Disable automatic build in: Menu > Project > Build Automatically
 1. Clean all projects: Menu > Project > Clean (enable Clean all projects, disable Start a build immediately) > Clean
 1. Run ant scripts:
-    1. In the `aprove/aprove/`   directory: run `ant -f build-aprove.xml cleanAll initialSetup`
+    1. In the `aprove_project/aprove-open-source/`   directory: run `ant -f build-aprove.xml cleanAll initialSetup`
 1. Refresh all projects: In the Project Explorer right click each project > select Refresh
 1. Enable automatic build in: Menu > Project > Build Automatically
 1. Wait for the build to finish (see bottom right corner in the status bar, this might take a few minutes)
@@ -146,7 +146,7 @@ Still Problems?
     -   refresh the project (click on the project root in the package explorer and press F5)
     -   clean the project via Menu Project -\> Clean...
 
-4. If you see an error like "declared package does not match expected package", then you may need to set the source folder in your project properties: `Project properties -> Java Build Path -> Source -> set to aprove/src`
+4. If you see an error like "declared package does not match expected package", then you may need to set the source folder in your project properties: `Project properties -> Java Build Path -> Source -> set to aprove-open-source/src`
 
 
 5. Another issue that may come up is Eclipse crashing with an OutOfMemoryException. To prevent this, invoke Eclipse as follows:

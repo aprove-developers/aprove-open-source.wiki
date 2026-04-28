@@ -42,7 +42,7 @@ out/
    - AProVE_Special/
       - paper2.ari.out
 ```
-`summary.csv` contains the first line (result) of each problem. The serialization logic is in `serialize_result.py`.
+`summary.csv` contains the first line (result) of each problem. The serialization logic is in `lib/serialize_result.py`.
 
 ### Example config (Docker mode)
 ```toml
@@ -85,6 +85,22 @@ python3 benchmark.py -c config.toml --rerun MAYBE,KILLED,ERROR
 
 Both modes preserve the existing `summary.csv` and update results in place. They are mutually exclusive. If no `summary.csv` exists yet, `--rerun` exits with a warning while `--resume` simply runs everything.
 
+## Certificate output
+
+Pass `--cert` to request CPF3 certificate output alongside each result:
+```
+python3 benchmark.py -c config.toml --cert
+```
+Or set `CERT=true` in the config file. When enabled, AProVE is invoked with `-p cpf -C ceta` and the resulting CPF2 proof is automatically converted to CPF3 via the bundled converter. Only meaningful for categories where AProVE can produce YES/NO results.
+
+## Batch mode
+
+Run every `*.toml` config found in a directory sequentially:
+```
+python3 benchmark.py --runall path/to/configs/
+```
+All other flags (e.g. `--resume`, `--cert`, `-F`) are forwarded to each config run.
+
 ## Sampling
 
 Run on a random subset of `N` files:
@@ -117,16 +133,39 @@ When the same `(Problem, Category)` pair is run multiple times, the `Conflict` c
 
 `BROKEN`, `CONTRA`, and `BAD` conflicts are listed individually after each run since they indicate regressions.
 
+## Release smoke test
+
+A quick pipeline to verify a new jar before releasing. Tests run inside Docker to match the competition environment exactly.
+
+1. Build the jar and a fresh Docker image:
+   ```
+   ant -f build-aprove.xml dist
+   docker build -t aprove_solver:release_candidate bench/
+   ```
+
+2. Run all example configs against it, appending to a flat CSV so results can be compared against a previous baseline:
+   ```
+   python3 benchmark.py --runall bench/example_configs/ -J dist/lib/aprove.jar --image aprove_solver:release_candidate -F results.csv
+   ```
+
+3. Check the output for ERRORs and conflicts. A clean release should show no `BROKEN` or `CONTRA` conflicts and zero ERROR results. Any `BAD` or `GOOD` conflicts are worth investigating before tagging.
+
 ## Solver script
 
-The solver script (`bench/solver`) dispatches to category-specific handler scripts in `bench/handlers/`. It can also be called directly to test a single problem:
+The solver script (`bench/solver`) dispatches to category-specific handler modules in `bench/handlers/`. It can also be called directly to test a single problem:
 
 ```
 APROVE=/path/to/aprove.jar solver --timeout 60 --category PTRS_AST /path/to/foo.ari
 ```
 
 - `--timeout`: time limit in seconds
-- `--category`: selects `handlers/<CATEGORY>.sh`, falling back to `__default__.sh`
+- `--category`: selects `handlers/<CATEGORY>.py`, falling back to `__default__.py`
+- `--cert`: request CPF3 certificate output (AProVE is run with `-p cpf -C ceta` and the result is converted to CPF3)
+- `--meta`: print the result labels for a category as JSON and exit (used internally by `benchmark.py`)
 - Output is written to stdout
 
-New categories can be added by writing a new handler script in `bench/handlers/`, see existing handlers for examples.
+New categories can be added by writing a `bench/handlers/<CATEGORY>.py` module that exposes:
+```python
+def run(timeout: int, benchmark: Path, cert: bool) -> str: ...
+```
+Optionally define `RESULT_LABELS: list[str]` to tell `benchmark.py` which result labels to display in the summary table. See existing handlers for examples; shared AProVE invocation helpers live in `bench/lib/solver.py`.

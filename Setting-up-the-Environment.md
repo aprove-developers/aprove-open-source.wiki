@@ -1,66 +1,19 @@
 Initial Setup
 ------------
 
-This guide describes how to set up the AProVE development environment. Please follow the steps carefully to ensure a working configuration.
+This guide describes how to set up the AProVE development environment in Eclipse or in IntelliJ. Please follow the steps carefully to ensure a working configuration.
 
-1. **Download and Install the newest version of Eclipse [here](http://www.eclipse.org/downloads/eclipse-packages/)**
+1. **Clone or fork the repository**
+Contributors should work on a fork of the repository and stage a pull request after implementing new features.
+Clone the fork into a folder `aprove-open-source`.
+```
+mkdir aprove_project/
+cd aprove_project/
+git clone git@github.com:<fork-name>/aprove-open-source.git
+cd aprove-open-source/
+```
 
-2. **Clone or fork the Repository**
-
-    Contributors should work on a fork of the repository and stage a pull request after implementing new features.
-    Clone the fork into a folder `aprove-open-source`.
-
-    ```
-    mkdir aprove_project/
-    cd aprove_project/
-    git clone git@github.com:<fork-name>/aprove-open-source.git
-    cd aprove-open-source/
-    ```
-
-3. **Import the Eclipse Project and set the correct Java Version**
-
-    1. Navigate to: `File → Import → General → Existing Projects into Workspace`
-
-    2. Select the `aprove_project/` directory
-
-    3. Import all detected projects
-
-    AProVE is currently developed with Java 25. You can set the Java version in the preferences of each Project. Right-click the project then `Properties > Java Compiler > Compiler Compliance Level` and set it to 25.
-
-4. **Import the Eclipse Preferences**
-
-    1. Navigate to: `File → Import → General → Preferences`
-
-    2. Select the file: `aprove_project/aprove-open-source/eclipsePreferences/preferences.epf`
-
-    This file contains settings for the Java Code Formatter as well as custom compiler errors and warnings.
-
-5. **Run ant target `initialSetup`**
-
-    Make sure you have the right ant version installed for your JDK.
-
-    ```
-    cd aprove_project/aprove-open-source/
-    ant -f build-aprove.xml initialSetup
-    ```
-
-    You can also do this from eclipse by setting up the correct Ant-file. To do this, go to the properties for the aprove project, choose the tab "Builders" and create an "Ant Builder", for which you configure the possible targets.
-
-6. **Wait for Eclipse to build the Workspace**
-
-    You might need to refresh the project.
-
-    Eclipse can build your workspace automatically. For this, make sure to check the menu entry `Project > Build Automatically`. However, since AProVE is a big project, you might want to disable this. In this case, you have to trigger the Eclipse build manually via `Project > Build All`. Using the automatic build is more convenient (better IDE support) as long as you can tolerate being interrupted by the automatic build occasionally.
-
-7. **Using the Automatic Build without being interrupted by it very frequently**
-
-    If the box in `Menu > Project > Build Automatically` is checked, the Eclipse provides a much better editing support. However, if not configured correctly, then the automatic build can really get in the way, because it frequently interrupts the user for several minutes to rebuild the whole project. This might have several reasons, but is not the intended way how it should work.
-
-    For me, the available RAM for Eclipse was set too low, so Eclipse could not keep the whole project into memory at once. The problem was solved by increasing the available RAM. This can be configured in the `eclipse.ini` file. I set `-Xms1024m` for the minimum size and `-Xmx4096m` for the maximum size.
-
-    Another helpful option is to enable `Window > Preferences > General > Startup and Shutdown > Refresh workspace on startup`. This causes Eclipse to refresh its workspace when it is started, which often causes a rebuild of the project. If this option is disabled you might run into the situation that you start Eclipse and do something else while it start. But then, when you actually start working with Eclipse and make the first changes it notices that it needs to refresh its workspace and causes a rebuild, effectively interrupting you again from starting to work with the code. I strongly suggest checking this box, so that Eclipse is ready to go when you are.
-
-8. **Install Required Dependencies**
+2. **Install Required Dependencies**
 
     Depending on what you want to work on in AProVE you need different additional tools installed. In the following, you can find a list of all external tools that AProVE might call. 
     **If you start working on AProVE and have no idea what you need to install: Just install the satisfiability checkers and ignore the rest.**
@@ -108,15 +61,103 @@ This guide describes how to set up the AProVE development environment. Please fo
     To be able to analyze C Programs, one needs to install Clang 2.9. To do so, please download and install the suitable precompiled binary of Clang 2.9, which is available here. Newer version of Clang up to and including Clang 3.5 should also work, but we cannot guarantee this.
 
 
-9. **Configure run**
+Using Eclipse
+-------------
+
+1. **Download and Install the newest version of Eclipse [here](http://www.eclipse.org/downloads/eclipse-packages/)**
+
+2. **Import the Eclipse Project and set the correct Java Version**
+
+    1. Navigate to: `File → Import → General → Existing Projects into Workspace`
+
+    2. Select the `aprove_project/` directory
+
+    3. Import all detected projects
+
+    AProVE is currently developed with Java 25. You can set the Java version in the preferences of each Project. Right-click the project then `Properties > Java Compiler > Compiler Compliance Level` and set it to 25.
+
+3. **Import the Eclipse Preferences**
+
+    1. Navigate to: `File → Import → General → Preferences`
+
+    2. Select the file: `aprove_project/aprove-open-source/eclipsePreferences/preferences.epf`
+
+    This file contains settings for the Java Code Formatter as well as custom compiler errors and warnings.
+
+4. **Run ant target `initialSetup`**
+
+    Make sure you have the right ant version installed for your JDK.
+
+    ```
+    cd aprove_project/aprove-open-source/
+    ant -f build-aprove.xml initialSetup
+    ```
+
+    You can also do this from eclipse by setting up the correct Ant-file. To do this, go to the properties for the aprove project, choose the tab "Builders" and create an "Ant Builder", for which you configure the possible targets.
+
+5. **Wait for Eclipse to build the Workspace**
+
+    You might need to refresh the project.
+
+    Eclipse can build your workspace automatically. For this, make sure to check the menu entry `Project > Build Automatically`. However, since AProVE is a big project, you might want to disable this. In this case, you have to trigger the Eclipse build manually via `Project > Build All`. Using the automatic build is more convenient (better IDE support) as long as you can tolerate being interrupted by the automatic build occasionally.
+
+6. **Using the Automatic Build without being interrupted by it very frequently**
+
+    If the box in `Menu > Project > Build Automatically` is checked, the Eclipse provides a much better editing support. However, if not configured correctly, then the automatic build can really get in the way, because it frequently interrupts the user for several minutes to rebuild the whole project. This might have several reasons, but is not the intended way how it should work.
+
+    For me, the available RAM for Eclipse was set too low, so Eclipse could not keep the whole project into memory at once. The problem was solved by increasing the available RAM. This can be configured in the `eclipse.ini` file. I set `-Xms1024m` for the minimum size and `-Xmx4096m` for the maximum size.
+
+    Another helpful option is to enable `Window > Preferences > General > Startup and Shutdown > Refresh workspace on startup`. This causes Eclipse to refresh its workspace when it is started, which often causes a rebuild of the project. If this option is disabled you might run into the situation that you start Eclipse and do something else while it start. But then, when you actually start working with Eclipse and make the first changes it notices that it needs to refresh its workspace and causes a rebuild, effectively interrupting you again from starting to work with the code. I strongly suggest checking this box, so that Eclipse is ready to go when you are.
+
+7. **Configure run**
 
     You need to configure how aprove should be run. A list of all command line flags can be found [here](https://aprove.informatik.rwth-aachen.de/download) in the 'AProVE Command-Line Version' section.
     For configuration go to 'Run --\> Open Run Dialog... --\> Java Application --\> New and use *aprove.Main* as main class.
 
-    An example of a run configuration that gives the WST output, a plain proof output, and uses a timer of 60 seconds on an examples named division2.tes located in the examples folder would be:
+    An example of a run configuration that gives the WST output, a plain proof output, and uses a timer of 60 seconds on an examples named #4.16.ari located in the examples/TRS_Standard folder would be:
     ```
-    -m wst -p plain -t 60 examples/division2.tes
+    -m wst -p plain -t 60 examples/TRS_Standard/#4.16.ari
     ```
+
+
+Using IntelliJ
+--------------
+
+1. **Download and install the newest version of Eclipse**
+
+   This is needed because the build process depends on some Eclipse libraries.
+
+2. **Install the Ant plugin from the marketplace in IntelliJ**
+
+3. **Start IntelliJ and open the** `approve-open-source` **directory**
+
+4. **If necessary, locate the Eclipse's installation directory upon prompt (e.g. /usr/lib/eclipse)**
+
+5. **Import the Ant build script**
+
+   Navigate to `View -> Tool Windows -> Ant` and press the `+`-button and select the file `approve-open-source/build-aprove.xml`.
+
+6. **Configure the SDKs**
+
+   Navigate to `File -> Project Structure` and further `Platform Settings -> SDKs`, press the `+`-button and add both the SDK 25 as well as SDK 8.
+   Then navigate to `Project Settings -> Project` and select 25 as your SDK and your language level.
+   Make sure your language level is lower or equal to your SDK version.
+   Do the same under `Project Settings -> Modules`.
+
+7. **Increase the maximum heap size of the build process**
+
+   Navigate to `Settings -> Build, Execution, Deployment -> Compiler` and set the shared heap size to e.g. 4069.
+
+8. **Run ant target `initialSetup`**
+
+   Open the Ant tool window and double-click the respective item.
+   
+9. **Configure run**
+
+   In toolbar on the top, select the configurations dropdown menu and press `Edit configurations...`.
+   Then, add a new `Application` configuration and set `aprove.Main` as the Main class.
+   Then configure the program arguments as required, for example `-m wst -p plain -t 60 examples/TRS_Standard/#4.16.ari`.
+
 
 Fixing the Eclipse Build
 ------------------------

@@ -29,9 +29,17 @@ Please read all of the pages carefully before working on new features to underst
 -   [Understanding AProVE: Project Layout](./Project-Layout "wikilink")
 -   [Understanding AProVE: Ant build file](./Ant-build-file "wikilink")
 -   [Understanding AProVE: Sources of Nondeterminism in AProVE](./Sources-of-Nondeterminism-in-AProVE "wikilink")
--   [Understanding AProVE: Benchmarking](./Benchmarking "wikilink")
 -   [Understanding AProVE: Abortions and Timers](./UnderstandingAbortionsAndTimers "wikilink")
 -   [Understanding AProVE: The Immutables Library](./Immutables "wikilink")
+
+Using AProVE
+-----------
+
+-   [Using AProVE from the Command Line](./Using-the-CLI "wikilink")
+-   [Using the AProVE Programmatic API](./Using-the-API "wikilink")
+-   [Using the JSON Server](./Using-the-JSON-Server "wikilink")
+-   [Benchmarking](./Benchmarking "wikilink")
+-   [Benchmark Worker (persistent JVM)](./Benchmark-Worker "wikilink")
 
 Coding Conventions and Tips for Development
 -------------------------------------------

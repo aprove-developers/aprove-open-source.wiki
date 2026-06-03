@@ -42,7 +42,7 @@ out/
    - AProVE_Special/
       - paper2.ari.out
 ```
-`summary.csv` contains the first line (result) of each problem. The serialization logic is in `lib/serialize_result.py`.
+`summary.csv` contains one row per problem with columns `File;Result;FullResult;InputPath;Time_ms`, where `Time_ms` is the wall-clock analysis time in milliseconds. The serialization logic is in `lib/serialize_result.py`.
 
 ### Example config (Docker mode)
 ```toml
@@ -108,6 +108,13 @@ Run on a random subset of `N` files:
 python3 benchmark.py -c config.toml --sample 20
 ```
 
+Pass `--seed` for a reproducible sample:
+```
+python3 benchmark.py -c config.toml --sample 20 --seed 42
+```
+
+`--sample-pct PCT` samples a percentage of the problem set instead of a fixed count. `--seed` works with both.
+
 ## Flat CSV mode
 
 Pass `-F`/`--flat-csv <path>` to additionally append results to a single flat CSV that accumulates runs across multiple benchmarks:
@@ -115,23 +122,34 @@ Pass `-F`/`--flat-csv <path>` to additionally append results to a single flat CS
 python3 benchmark.py -c config.toml -F /path/to/big_table.csv
 ```
 
-Columns: `Timestamp;Problem;Result;Timeout;Category;CommitID;Conflict`
+Columns: `Timestamp;Problem;Result;Timeout;Category;CommitID;Conflict;Time_ms`
 
-The commit ID is read automatically from the `VERSION` file embedded in `aprove.jar`.
+`Time_ms` is the wall-clock analysis time in milliseconds. The commit ID is read automatically from the `VERSION` file embedded in `aprove.jar`.
 
 ### Conflict detection
 
 When the same `(Problem, Category)` pair is run multiple times, the `Conflict` column tracks disagreements:
 
-| Conflict | Meaning | Example |
+| Conflict | Meaning | Rows kept |
 |---|---|---|
-| `NONE` | No conflict, most recent result kept | any -> any where any = any |
-| `BROKEN` | Any result regressed to ERROR | any -> ERROR |
-| `CONTRA` | Definitive results contradict | YES -> NO, NO -> YES |
-| `BAD` | Definitive result became inconclusive | YES/NO -> MAYBE/KILLED |
-| `GOOD` | Result improved | (MAYBE or KILLED) -> (YES or NO), ERROR -> (not ERROR) |
+| `NONE` | No conflict, result and runtime unchanged | 1 (replaced) |
+| `BROKEN` | Any result regressed to ERROR | both |
+| `CONTRA` | Definitive results contradict | both |
+| `BAD` | Definitive result became inconclusive | both |
+| `GOOD` | Result improved | both |
+| `FASTER` | Same result, but runtime improved | both |
 
-`BROKEN`, `CONTRA`, and `BAD` conflicts are listed individually after each run since they indicate regressions.
+For `FASTER`, both the old row and the new row are kept so the time improvement is visible. `BROKEN`, `CONTRA`, and `BAD` are listed individually after each run since they indicate regressions. `FASTER` improvements are listed with `old_ms → new_ms (-X%)`.
+
+### Cleaning up conflicts
+
+Once conflicts have been reviewed, collapse the flat CSV back to one row per `(Problem, Category)` — keeping the most recent result for each — and reset all `Conflict` flags to `NONE`:
+
+```
+python3 benchmark.py --flat-csv /path/to/big_table.csv --clean-conflicts
+```
+
+This is useful after a regression has been fixed and the old conflict rows are no longer needed.
 
 ## Release smoke test
 
@@ -148,7 +166,7 @@ A quick pipeline to verify a new jar before releasing. Tests run inside Docker t
    python3 benchmark.py --runall bench/example_configs/ -J dist/lib/aprove.jar --image aprove_solver:release_candidate -F results.csv
    ```
 
-3. Check the output for ERRORs and conflicts. A clean release should show no `BROKEN` or `CONTRA` conflicts and zero ERROR results. Any `BAD` or `GOOD` conflicts are worth investigating before tagging.
+3. Check the output for ERRORs and conflicts. A clean release should show no `BROKEN` or `CONTRA` conflicts and zero ERROR results. Any `BAD` or `GOOD` conflicts are worth investigating before tagging. `FASTER` conflicts are a good sign — they indicate runtime improvements on specific examples.
 
 ## Solver script
 

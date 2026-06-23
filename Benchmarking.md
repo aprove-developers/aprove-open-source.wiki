@@ -71,6 +71,35 @@ EXTENSION="ari"
 `LOCAL_JAVA` can optionally be set to the path of a specific java executable (default: `java`).
 `IMAGE` is not required in local mode.
 
+## Configuration reference
+
+All keys below may be set in the TOML config. Any value can also be overridden on the command line (run `python3 benchmark.py -h` for the matching flags); CLI arguments take precedence over the config file.
+
+| Key | Default | Description |
+|---|---|---|
+| `FOLDER` | — | **Required.** Base directory of the problem set (mounted into the container in Docker mode). |
+| `SUBDIR` | — | **Required.** Subdirectory under `FOLDER` to scan (e.g. `PTRS_Standard`). |
+| `CATEGORY` | — | **Required.** AProVE category; selects `handlers/<CATEGORY>.py`, falling back to `__default__.py`. |
+| `TIMEOUT` | `"30"` | Per-file solver timeout in seconds. |
+| `EXTENSION` | `"ari"` | Problem file extension to search for, without the leading dot. |
+| `OUTDIR` | — | Output directory for per-file `.out` files and `summary.csv`. At least one of `OUTDIR`/`FLAT_CSV` is required. |
+| `FLAT_CSV` | — | Append results to a single cumulative CSV shared across runs. At least one of `OUTDIR`/`FLAT_CSV` is required. |
+| `LOCAL` | `false` | Run AProVE directly via `java` instead of Docker. Requires `APROVE_JAR`. |
+| `IMAGE` | — | Docker image/tag/ID. Required unless `LOCAL` is set. |
+| `APROVE_JAR` | — | Path to `aprove.jar`. Required with `LOCAL`; in Docker mode it is mounted into the container if set. |
+| `LOCAL_JAVA` | `"java"` | Java executable to use in local mode. |
+| `JVM_MEMORY` | (JVM default) | Max JVM heap `-Xmx` (e.g. `"8g"`), applied in both Docker and local runs. Empty → JVM default heap (≈¼ of available RAM). |
+| `DOCKER_MEMORY` | — | Hard memory cap for the Docker container (`--memory`/`--memory-swap`, e.g. `"10g"`). Docker mode only; no CLI flag. |
+| `MAX_CONCURRENT_FILES` | CPU count | CPU/core budget for parallelism. Files run in parallel = `MAX_CONCURRENT_FILES // CORES_PER_FILE`. |
+| `CORES_PER_FILE` | `1` | CPU cores one file's analysis is assumed to use (some handlers run several solver processes per file). Scales down the parallel file count to avoid oversubscription. |
+| `RAW_RESULT` | `false` | Record the raw first output line instead of normalising to `YES/NO/MAYBE/KILLED/ERROR`. Use for complexity categories (e.g. `WORST_CASE(...)`). |
+| `CERT` | `false` | Request CPF3 certificate output (AProVE run with `-p cpf -C ceta`, converted to CPF3). |
+| `RESUME` | `false` | Skip files that already have a result in `summary.csv`. Mutually exclusive with `RERUN`. |
+| `RERUN` | — | Re-run only files whose previous result is one of the comma-separated values (e.g. `"MAYBE,KILLED,ERROR"`). Mutually exclusive with `RESUME`. |
+| `SAMPLE` | — | Randomly run only `N` files from the (filtered) problem set. |
+| `SAMPLE_PCT` | — | Randomly run `PCT`% of files (ignored if `SAMPLE` is set). |
+| `SEED` | — | Random seed for `SAMPLE`/`SAMPLE_PCT`, for reproducible sampling. |
+
 ## Resume & rerun
 
 **Resume** - continue an interrupted run, skipping files that already have a result in `summary.csv`:

@@ -39,7 +39,6 @@ Using AProVE
 -   [Using the AProVE Programmatic API](./Using-the-API "wikilink")
 -   [Using the JSON Server](./Using-the-JSON-Server "wikilink")
 -   [Benchmarking](./Benchmarking "wikilink")
--   [Benchmark Worker (persistent JVM)](./Benchmark-Worker "wikilink")
 
 Coding Conventions and Tips for Development
 -------------------------------------------
